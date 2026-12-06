@@ -8,16 +8,20 @@
   var y = document.querySelector(".js-year");
   if (y) y.textContent = new Date().getFullYear();
 
-  // Hero figure: the salute clip is shot on white. Each frame is drawn small into the canvas and the
-  // white that touches the frame's edges is flood-filled away (so the white thobe inside the figure
-  // survives); the edge pixels get a soft alpha. CSS blurs the result. Loops while the hero is on screen.
+  // Hero figure: the arm-rise of the salute clip, as a 7x4 sprite of 28 frames shot on white
+  // (assets/brand/salute-frames.jpg). Each frame is keyed once on load: the white that touches the
+  // frame's edges is flood-filled away (so the white thobe inside the figure survives) and the edge
+  // pixels get a soft alpha. Then frames are just drawn, so it runs on phones with no video rules.
+  // On load the arm rises and holds the salute; while the visitor scrolls, the hand drops and comes
+  // back up in a loop, and settles on the salute when scrolling stops.
   var hero = document.querySelector(".hero");
-  var src = document.querySelector(".hero__src");
   var canvas = document.querySelector(".hero__canvas");
-  function useStill() { if (hero) hero.classList.add("is-still"); if (src) src.pause(); }
+  var figure = document.querySelector(".hero__figure");
+  function useStill() { if (hero) hero.classList.add("is-still"); }
 
-  // Crop of the 864x496 clip that holds the figure, scaled to the canvas size
-  var CROP = { x: 158, y: 0, w: 493, h: 496 };
+  var FW = 296, FH = 298, COLS = 7, COUNT = 28, LAST = COUNT - 1;
+  var DOWN = 6;            // lowest frame of the scroll loop (arm nearly down)
+  var RISE_FPS = 24, LOOP_FPS = 40;
 
   function keyWhite(ctx, w, h) {
     var img = ctx.getImageData(0, 0, w, h), d = img.data, n = w * h;
@@ -43,58 +47,76 @@
     ctx.putImageData(img, 0, 0);
   }
 
-  if (src && canvas && hero) {
-    var ctx = canvas.getContext("2d", { willReadFrequently: true });
-    var cw = canvas.width, ch = canvas.height, running = false, onScreen = true, endAt = 0;
-    // The clip: arm down at 0s, salute reached by ~1s, then held to the end (4s)
-    var SALUTE_UP = 1.3;
-    function draw() {
-      if (src.readyState < 2) return;
-      ctx.clearRect(0, 0, cw, ch);
-      ctx.drawImage(src, CROP.x, CROP.y, CROP.w, CROP.h, 0, 0, cw, ch);
-      // A replay jumps from the held salute back to arm-down: dip the figure for that instant
-      canvas.classList.toggle("is-seam", src.currentTime < 0.12);
-      try { keyWhite(ctx, cw, ch); }
-      catch (err) { useStill(); running = false; } // file:// taints the canvas; show the pre-keyed still
-    }
-    function loop() {
-      if (!running) return;
-      draw();
-      if (endAt && src.currentTime >= endAt) { hold(); return; }
-      if (src.ended) { running = false; return; }
-      requestAnimationFrame(loop);
-    }
-    function hold() { src.pause(); running = false; draw(); canvas.classList.remove("is-seam"); }
-    // Backstop for when animation frames are throttled: still stop the quick salute at the top
-    src.addEventListener("timeupdate", function () { if (running && endAt && src.currentTime >= endAt) hold(); });
-    // Plays the salute from arm-down. The first one plays the whole clip at normal speed; the replays
-    // (tap or scroll) are quick: arm drops, snaps back up, holds.
-    function salute(quick) {
-      if (reduce || !onScreen || running || hero.classList.contains("is-still")) return;
-      endAt = quick ? SALUTE_UP : 0;
-      src.playbackRate = quick ? 1.6 : 1;
-      src.currentTime = 0;
-      var p = src.play();
-      if (p && p.catch) p.catch(useStill);
-      running = true; loop();
-    }
-    function stop() { running = false; src.pause(); }
+  if (canvas && hero && !reduce) {
+    var ctx = canvas.getContext("2d");
+    var sheet = document.createElement("canvas");
+    var frame = 0, target = 0, dir = 1, looping = false, lastStep = 0, raf = 0, onScreen = true, scrollTimer = 0;
 
-    if (reduce) useStill();
-    else {
-      src.addEventListener("error", useStill, true);
-      if (src.readyState >= 2) salute(false); else src.addEventListener("loadeddata", function () { salute(false); }, { once: true });
-      if ("IntersectionObserver" in window) {
-        new IntersectionObserver(function (es) {
-          onScreen = es[0].isIntersecting;
-          if (!onScreen) stop();
-          else if (src.played.length) salute(true); // coming back to the hero; the first salute is on load
-        }).observe(hero);
-      }
-      document.addEventListener("visibilitychange", function () { if (document.hidden) stop(); });
-      document.querySelector(".hero__figure").addEventListener("click", function () { salute(true); });
-      window.addEventListener("scroll", function () { salute(true); }, { passive: true });
+    function draw() {
+      ctx.clearRect(0, 0, FW, FH);
+      ctx.drawImage(sheet, (frame % COLS) * FW, Math.floor(frame / COLS) * FH, FW, FH, 0, 0, FW, FH);
     }
+    function tick(now) {
+      raf = 0;
+      if (!onScreen) return;
+      var fps = looping ? LOOP_FPS : RISE_FPS;
+      if (now - lastStep >= 1000 / fps) {
+        lastStep = now;
+        if (looping) {
+          frame += dir;
+          if (frame <= DOWN) { frame = DOWN; dir = 1; }
+          else if (frame >= LAST) { frame = LAST; dir = -1; }
+        } else if (frame !== target) {
+          frame += frame < target ? 1 : -1;
+        }
+        draw();
+      }
+      if (looping || frame !== target) raf = requestAnimationFrame(tick);
+    }
+    function run() { if (!raf && onScreen) raf = requestAnimationFrame(tick); }
+
+    function onScroll() {
+      if (!looping) { looping = true; dir = frame >= LAST ? -1 : 1; }
+      run();
+      clearTimeout(scrollTimer);
+      // Scrolling stopped: finish the arm back up to the salute and hold it
+      scrollTimer = setTimeout(function () { looping = false; target = LAST; run(); }, 220);
+    }
+
+    var img = new Image();
+    img.decoding = "async";
+    img.onload = function () {
+      sheet.width = img.naturalWidth; sheet.height = img.naturalHeight;
+      var sctx = sheet.getContext("2d", { willReadFrequently: true });
+      sctx.drawImage(img, 0, 0);
+      try {
+        for (var f = 0; f < COUNT; f++) {
+          var fx = (f % COLS) * FW, fy = Math.floor(f / COLS) * FH;
+          var part = document.createElement("canvas");
+          part.width = FW; part.height = FH;
+          var pctx = part.getContext("2d", { willReadFrequently: true });
+          pctx.drawImage(img, fx, fy, FW, FH, 0, 0, FW, FH);
+          keyWhite(pctx, FW, FH);
+          sctx.clearRect(fx, fy, FW, FH);
+          sctx.drawImage(part, fx, fy);
+        }
+      } catch (err) { useStill(); return; } // file:// taints the canvas; show the pre-keyed still
+      frame = 0; target = LAST; draw(); run(); // the first salute: arm rises and holds
+      window.addEventListener("scroll", onScroll, { passive: true });
+      if (figure) figure.addEventListener("click", function () { frame = 0; target = LAST; looping = false; run(); });
+    };
+    img.onerror = useStill;
+    img.src = "assets/brand/salute-frames.jpg";
+
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) {
+        onScreen = es[0].isIntersecting;
+        if (onScreen) run();
+      }).observe(hero);
+    }
+  } else if (reduce) useStill();
+
+  if (hero) {
 
     // Depth: with a mouse, the wordmark and the figure drift apart as the cursor crosses the hero
     if (!reduce && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {

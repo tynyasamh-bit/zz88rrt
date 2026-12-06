@@ -137,9 +137,6 @@ a { color: inherit; }
 /* The figure: a keyed canvas (white removed), softened so it reads as presence, not a photo */
 .hero__figure { grid-area: figure; position: relative; z-index: 2; justify-self: end; width: min(80%, 420px); aspect-ratio: 296 / 298; margin-top: -30vw; margin-inline-end: -4%; cursor: pointer; -webkit-tap-highlight-color: transparent; translate: calc(var(--px) * 14px) 0; transition: translate 1.1s var(--ease-out); }
 .hero__canvas, .hero__still { position: absolute; inset: 0; width: 100%; height: 100%; filter: blur(var(--figure-blur)) saturate(.9); -webkit-mask-image: linear-gradient(#000 70%, transparent 98%); mask-image: linear-gradient(#000 70%, transparent 98%); }
-.hero__canvas { transition: opacity .22s ease; }
-.hero__canvas.is-seam { opacity: .25; }
-.hero__src { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 .hero__still { opacity: 0; }
 .hero.is-still .hero__canvas { display: none; }
 .hero.is-still .hero__still { opacity: 1; }
