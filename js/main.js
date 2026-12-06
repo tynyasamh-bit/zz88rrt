@@ -1,0 +1,237 @@
+(function () {
+  "use strict";
+  var doc = document.documentElement;
+  doc.classList.add("js");
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Year
+  var y = document.querySelector(".js-year");
+  if (y) y.textContent = new Date().getFullYear();
+
+  // Hero figure: the salute clip is shot on white. Each frame is drawn small into the canvas and the
+  // white that touches the frame's edges is flood-filled away (so the white thobe inside the figure
+  // survives); the edge pixels get a soft alpha. CSS blurs the result. Loops while the hero is on screen.
+  var hero = document.querySelector(".hero");
+  var src = document.querySelector(".hero__src");
+  var canvas = document.querySelector(".hero__canvas");
+  function useStill() { if (hero) hero.classList.add("is-still"); if (src) src.pause(); }
+
+  // Crop of the 864x496 clip that holds the figure, scaled to the canvas size
+  var CROP = { x: 158, y: 0, w: 493, h: 496 };
+
+  function keyWhite(ctx, w, h) {
+    var img = ctx.getImageData(0, 0, w, h), d = img.data, n = w * h;
+    var bg = new Uint8Array(n), stack = new Int32Array(n), sp = 0;
+    function white(p) { var k = p * 4; return d[k] > 231 && d[k + 1] > 231 && d[k + 2] > 231; }
+    function seed(p) { if (!bg[p] && white(p)) { bg[p] = 1; stack[sp++] = p; } }
+    for (var x = 0; x < w; x++) { seed(x); seed((h - 1) * w + x); }
+    for (var y = 0; y < h; y++) { seed(y * w); seed(y * w + w - 1); }
+    while (sp) {
+      var p = stack[--sp], px = p % w;
+      if (px > 0) seed(p - 1);
+      if (px < w - 1) seed(p + 1);
+      if (p >= w) seed(p - w);
+      if (p < n - w) seed(p + w);
+    }
+    for (var i = 0; i < n; i++) {
+      var k = i * 4;
+      if (bg[i]) { d[k + 3] = 0; continue; }
+      var ix = i % w;
+      var edge = (ix > 0 && bg[i - 1]) || (ix < w - 1 && bg[i + 1]) || (i >= w && bg[i - w]) || (i < n - w && bg[i + w]);
+      if (edge) { var m = Math.min(d[k], d[k + 1], d[k + 2]); d[k + 3] = Math.min(255, (255 - m) * 4); }
+    }
+    ctx.putImageData(img, 0, 0);
+  }
+
+  if (src && canvas && hero) {
+    var ctx = canvas.getContext("2d", { willReadFrequently: true });
+    var cw = canvas.width, ch = canvas.height, running = false, onScreen = true, endAt = 0;
+    // The clip: arm down at 0s, salute reached by ~1s, then held to the end (4s)
+    var SALUTE_UP = 1.3;
+    function draw() {
+      if (src.readyState < 2) return;
+      ctx.clearRect(0, 0, cw, ch);
+      ctx.drawImage(src, CROP.x, CROP.y, CROP.w, CROP.h, 0, 0, cw, ch);
+      // A replay jumps from the held salute back to arm-down: dip the figure for that instant
+      canvas.classList.toggle("is-seam", src.currentTime < 0.12);
+      try { keyWhite(ctx, cw, ch); }
+      catch (err) { useStill(); running = false; } // file:// taints the canvas; show the pre-keyed still
+    }
+    function loop() {
+      if (!running) return;
+      draw();
+      if (endAt && src.currentTime >= endAt) { hold(); return; }
+      if (src.ended) { running = false; return; }
+      requestAnimationFrame(loop);
+    }
+    function hold() { src.pause(); running = false; draw(); canvas.classList.remove("is-seam"); }
+    // Backstop for when animation frames are throttled: still stop the quick salute at the top
+    src.addEventListener("timeupdate", function () { if (running && endAt && src.currentTime >= endAt) hold(); });
+    // Plays the salute from arm-down. The first one plays the whole clip at normal speed; the replays
+    // (tap or scroll) are quick: arm drops, snaps back up, holds.
+    function salute(quick) {
+      if (reduce || !onScreen || running || hero.classList.contains("is-still")) return;
+      endAt = quick ? SALUTE_UP : 0;
+      src.playbackRate = quick ? 1.6 : 1;
+      src.currentTime = 0;
+      var p = src.play();
+      if (p && p.catch) p.catch(useStill);
+      running = true; loop();
+    }
+    function stop() { running = false; src.pause(); }
+
+    if (reduce) useStill();
+    else {
+      src.addEventListener("error", useStill, true);
+      if (src.readyState >= 2) salute(false); else src.addEventListener("loadeddata", function () { salute(false); }, { once: true });
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (es) {
+          onScreen = es[0].isIntersecting;
+          if (!onScreen) stop();
+          else if (src.played.length) salute(true); // coming back to the hero; the first salute is on load
+        }).observe(hero);
+      }
+      document.addEventListener("visibilitychange", function () { if (document.hidden) stop(); });
+      document.querySelector(".hero__figure").addEventListener("click", function () { salute(true); });
+      window.addEventListener("scroll", function () { salute(true); }, { passive: true });
+    }
+
+    // Depth: with a mouse, the wordmark and the figure drift apart as the cursor crosses the hero
+    if (!reduce && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      hero.addEventListener("pointermove", function (e) {
+        hero.style.setProperty("--px", ((e.clientX / window.innerWidth) * 2 - 1).toFixed(3));
+        hero.style.setProperty("--py", ((e.clientY / window.innerHeight) * 2 - 1).toFixed(3));
+      }, { passive: true });
+      hero.addEventListener("pointerleave", function () { hero.style.setProperty("--px", 0); hero.style.setProperty("--py", 0); });
+    }
+  }
+
+  // Reactions: three phone mockups, the front one plays (muted, looping) while the section is on
+  // screen. Arrows, dots, swipe or a tap on a side phone bring it forward; a tap on the front one or
+  // the toggle pauses. In RTL the "next" phone sits on the left.
+  var phones = document.querySelector(".phones");
+  if (phones) {
+    var items = phones.querySelectorAll(".phone"), vids = phones.querySelectorAll(".phone__video");
+    var dots = phones.querySelectorAll(".phones__dots button"), toggle = phones.querySelector(".phones__toggle");
+    var n = items.length, active = 0, paused = reduce, inView = false, swiped = false, x0 = null;
+    function playFront() {
+      vids.forEach(function (v, i) {
+        if (i === active && inView && !paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+        else v.pause();
+      });
+      toggle.setAttribute("aria-pressed", paused ? "true" : "false");
+      toggle.setAttribute("aria-label", paused ? "تشغيل الفيديو" : "إيقاف الفيديو مؤقتًا");
+    }
+    function render() {
+      items.forEach(function (el, i) {
+        var d = (i - active + n) % n;
+        el.setAttribute("data-pos", d === 0 ? "0" : d === 1 ? "1" : "-1");
+        el.setAttribute("aria-hidden", d === 0 ? "false" : "true");
+      });
+      dots.forEach(function (b, i) { b.setAttribute("aria-selected", i === active ? "true" : "false"); });
+      playFront();
+    }
+    function go(i) { active = (i + n) % n; render(); }
+    phones.querySelectorAll(".phones__btn").forEach(function (b) {
+      b.addEventListener("click", function () { go(active + Number(b.getAttribute("data-step"))); });
+    });
+    dots.forEach(function (b, i) { b.addEventListener("click", function () { go(i); }); });
+    toggle.addEventListener("click", function () { paused = !paused; playFront(); });
+    items.forEach(function (el, i) {
+      el.addEventListener("click", function () {
+        if (swiped) { swiped = false; return; }
+        if (i === active) { paused = !paused; playFront(); } else go(i);
+      });
+    });
+    var track = phones.querySelector(".phones__track");
+    track.addEventListener("pointerdown", function (e) { x0 = e.clientX; swiped = false; });
+    track.addEventListener("pointerup", function (e) {
+      if (x0 === null) return;
+      var dx = e.clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) { swiped = true; go(active + (dx > 0 ? 1 : -1)); } // drag right pulls the left (next) phone in
+    });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) { inView = es[0].isIntersecting; playFront(); }, { threshold: 0.35 }).observe(phones);
+    } else inView = true;
+    document.addEventListener("visibilitychange", function () { if (document.hidden) vids.forEach(function (v) { v.pause(); }); else playFront(); });
+    render();
+  }
+
+  // Last question: the radios drive the lever; tapping the lever itself throws it to the other side
+  // (from upright it goes to "yes").
+  var leverQ = document.querySelector(".lever-q");
+  if (leverQ) {
+    var radios = leverQ.querySelectorAll('input[name="lever"]');
+    var answers = leverQ.querySelectorAll(".lever-q__answer");
+    function setLever(val) {
+      leverQ.setAttribute("data-state", val);
+      radios.forEach(function (r) { r.checked = r.value === val; });
+      answers.forEach(function (a) { a.hidden = a.getAttribute("data-for") !== val; });
+    }
+    radios.forEach(function (r) { r.addEventListener("change", function () { if (r.checked) setLever(r.value); }); });
+    leverQ.querySelector(".lever__switch").addEventListener("click", function () {
+      setLever(leverQ.getAttribute("data-state") === "yes" ? "no" : "yes");
+    });
+  }
+
+  // "#top" points at the sticky top bar, which is always in view, so the browser never scrolls.
+  // Scroll the page itself back to the very top instead.
+  document.querySelectorAll('a[href="#top"]').forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+      if (history.replaceState) history.replaceState(null, "", location.pathname + location.search);
+    });
+  });
+
+  // Top bar border once scrolled
+  var bar = document.querySelector(".topbar");
+  function onScroll() { if (bar) bar.classList.toggle("is-scrolled", window.scrollY > 8); }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  // 1B+ counter: 0M -> 999M -> 1B+
+  function runCounter(el) {
+    var finalText = el.getAttribute("data-final") || "1B+";
+    if (reduce) { el.textContent = finalText; return; }
+    var dur = 1600, start = null;
+    function step(ts) {
+      if (start === null) start = ts;
+      var t = Math.min((ts - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - t, 3);
+      if (t < 1) {
+        el.textContent = Math.round(eased * 999) + "M";
+        requestAnimationFrame(step);
+      } else {
+        el.textContent = finalText;
+      }
+    }
+    requestAnimationFrame(step);
+  }
+
+  var counters = document.querySelectorAll(".js-count");
+  var reveals = document.querySelectorAll(".reveal");
+
+  if (!("IntersectionObserver" in window)) {
+    reveals.forEach(function (el) { el.classList.add("is-in"); });
+    return;
+  }
+
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.classList.add("is-in");
+      io.unobserve(e.target);
+    });
+  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+  reveals.forEach(function (el) { io.observe(el); });
+
+  var co = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      runCounter(e.target);
+      co.unobserve(e.target);
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(function (el) { co.observe(el); });
+})();

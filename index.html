@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>زقرت Z8RT | فريق تسويق إبداعي</title>
+  <meta name="description" content="زقرت فريق تسويق إبداعي: مقاطع تسويقية، مونتاج وشورتات، تصاميم وإدارة حسابات. أكثر من 1B+ مشاهدة تراكمية من حملاتنا على تيك توك وغيرها.">
+  <meta name="theme-color" content="#122249">
+  <link rel="icon" type="image/png" href="assets/brand/z8rt-logo-transparent.png">
+
+  <!-- TODO: replace https://z8rt.example with the real domain after deploy (OG images need absolute URLs) -->
+  <link rel="canonical" href="https://z8rt.example/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_SA">
+  <meta property="og:site_name" content="زقرت Z8RT">
+  <meta property="og:title" content="زقرت Z8RT | فريق تسويق إبداعي">
+  <meta property="og:description" content="سكربت، مونتاج وتصاميم بإيدينا. 1B+ مشاهدة تراكمية من حملاتنا على تيك توك وغيرها.">
+  <meta property="og:url" content="https://z8rt.example/">
+  <meta property="og:image" content="https://z8rt.example/assets/brand/z8rt-logo-transparent.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="زقرت Z8RT | فريق تسويق إبداعي">
+  <meta name="twitter:description" content="سكربت، مونتاج وتصاميم بإيدينا. 1B+ مشاهدة تراكمية من حملاتنا على تيك توك وغيرها.">
+  <meta name="twitter:image" content="https://z8rt.example/assets/brand/z8rt-logo-transparent.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Lalezar&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+  <!-- Sticky top bar -->
+  <header class="topbar" id="top">
+    <div class="wrap topbar__inner">
+      <a href="#top" class="topbar__brand" aria-label="زقرت Z8RT، الرجوع للأعلى">
+        <img src="assets/brand/z8rt-logo-transparent.png" alt="" width="44" height="43">
+        <span class="topbar__name">زقرت <span lang="en" dir="ltr">Z8RT</span></span>
+      </a>
+      <nav class="topbar__nav" aria-label="روابط الصفحة">
+        <a href="#services">خدماتنا</a>
+        <a href="#work">أعمالنا</a>
+        <a href="#clients">عملاؤنا</a>
+        <a href="#why">ليش احنا</a>
+      </nav>
+      <a class="btn btn--coral btn--sm js-wa" href="https://wa.me/966538605892?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D9%8A%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%D9%83%D9%85" target="_blank" rel="noopener">
+        <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-wa"/></svg>
+        <span>واتساب</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 1. HERO -->
+    <!-- Editorial hero: a giant outlined wordmark, a cut-out figure saluting in a loop, and the pitch.
+         The figure video has a white background; js/main.js keys the white out into the canvas. -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero__stage">
+        <p class="hero__name" aria-hidden="true">
+          <span class="hero__name-ar"><span class="hero__name-ink">زقرت</span></span>
+          <span class="hero__name-en" lang="en" dir="ltr"><span>Z</span><span>8</span><span>R</span><span>T</span></span>
+        </p>
+
+        <div class="hero__figure" aria-hidden="true">
+          <video class="hero__src" muted playsinline preload="auto" tabindex="-1"
+                 width="864" height="496" src="assets/brand/salute-figure.mp4"></video>
+          <canvas class="hero__canvas" width="296" height="298"></canvas>
+          <img class="hero__still" src="assets/brand/salute-still.png" alt="" width="296" height="298">
+        </div>
+
+        <div class="hero__copy">
+          <p class="hero__roles"><span>كتابة</span><i aria-hidden="true">/</i><span>تصوير</span><i aria-hidden="true">/</i><span>مونتاج</span></p>
+          <h1 id="hero-title" class="hero__title"><span class="hero__line">نكتب، نصوّر، ونمنتج</span><span class="hero__line">مقاطع تنشاف وتنعاد</span></h1>
+          <hr class="hero__rule">
+          <p class="hero__lede">فريق تسويق إبداعي. سكربت من الصفر، مونتاج بإيدينا، وتصاميم تشبه علامتك. ونقدّم لك شي مميز، مو مكرر.</p>
+          <a href="#stat" class="badge">
+            <strong lang="en" dir="ltr">1B+</strong>
+            <span>مشاهدة تراكمية</span>
+          </a>
+          <div class="hero__cta">
+            <a class="btn btn--coral btn--xl js-wa" href="https://wa.me/966538605892?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D9%8A%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%D9%83%D9%85" target="_blank" rel="noopener">
+              <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-wa"/></svg>
+              تواصل معنا واتساب
+            </a>
+            <a class="btn btn--ghost" href="mailto:z8rt.edit@gmail.com">
+              <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-mail"/></svg>
+              راسلنا إيميل
+            </a>
+          </div>
+          <p class="contact-line">
+            <span>واتساب <a href="https://wa.me/966538605892" dir="ltr" target="_blank" rel="noopener">0538605892</a></span>
+            <span class="dot" aria-hidden="true"></span>
+            <span><a href="mailto:z8rt.edit@gmail.com" dir="ltr">z8rt.edit@gmail.com</a></span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Service ticker -->
+    <div class="ticker-wrap" aria-hidden="true">
+    <div class="ticker">
+      <div class="ticker__track">
+        <span>مقاطع تسويقية</span><i></i><span>مونتاج وشورتات</span><i></i><span>تصاميم</span><i></i><span>إدارة حسابات</span><i></i><span>باقات مقاطع</span><i></i><span>ملايين الطلبات من تصاميمنا</span><i></i>
+        <span>مقاطع تسويقية</span><i></i><span>مونتاج وشورتات</span><i></i><span>تصاميم</span><i></i><span>إدارة حسابات</span><i></i><span>باقات مقاطع</span><i></i><span>ملايين الطلبات من تصاميمنا</span><i></i>
+      </div>
+    </div>
+    </div>
+
+    <!-- 2. HEADLINE STAT -->
+    <section class="stat" id="stat" aria-labelledby="stat-title">
+      <div class="wrap">
+        <div class="stat__card reveal">
+          <h2 id="stat-title" class="sr-only">أكثر من مليار مشاهدة</h2>
+          <p class="stat__num" dir="ltr" lang="en"><span class="js-count" data-final="1B+">1B+</span></p>
+          <p class="stat__label">مشاهدة تراكمية من حملاتنا على تيك توك وغيرها</p>
+          <p class="stat__special">ونقدّم لك شي مميز، مو مكرر</p>
+          <div class="stat__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SERVICES -->
+    <section class="section" id="services" aria-labelledby="services-title">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <span class="mark" aria-hidden="true"></span>
+          <h2 id="services-title">وش نسوي لك؟</h2>
+          <p>من الفكرة والسكربت لين المقطع النهائي. نشتغل على <bdi lang="en">After Effects</bdi> و<bdi lang="en">DaVinci Resolve</bdi> وبرامج <bdi lang="en">Adobe</bdi> وغيرها.</p>
+        </header>
+
+        <ol class="services">
+          <li class="svc reveal">
+            <svg class="svc__ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-clap"/></svg>
+            <h3>مقاطع تسويقية</h3>
+            <p>سكربت، صوت، وتنفيذ كامل من الفكرة إلى المقطع النهائي، بما فيه الريأكشنات وأساليب الإقناع.</p>
+          </li>
+          <li class="svc reveal">
+            <svg class="svc__ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-cut"/></svg>
+            <h3>مونتاج وشورتات</h3>
+            <p>شورتات مونتاج تشد المشاهد من أول ثواني: يوتيوب شورتس، تيك توك، وغيرها.</p>
+          </li>
+          <li class="svc reveal">
+            <svg class="svc__ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-pen"/></svg>
+            <h3>تصاميم</h3>
+            <p>تصاميم قصيرة وثابتة للسوشال ميديا وتيك توك.</p>
+          </li>
+          <li class="svc reveal">
+            <svg class="svc__ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chart"/></svg>
+            <h3>إدارة حسابات</h3>
+            <p>إدارة كاملة للحساب وحملات قبل الافتتاحات والإطلاقات.</p>
+          </li>
+          <li class="svc svc--wide reveal">
+            <svg class="svc__ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-stack"/></svg>
+            <h3>باقات مقاطع</h3>
+            <p>باقات جاهزة بعدد محدد من المقاطع حسب حاجة العميل. الأسعار حسب الطلب، كلمنا واتساب.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 4. FEATURED WORK -->
+    <section class="section section--alt" id="work" aria-labelledby="work-title">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <span class="mark" aria-hidden="true"></span>
+          <h2 id="work-title">من شغلنا</h2>
+          <p>عيّنة من اللي سلّمناه. الباقي نوريك إياه على الواتساب.</p>
+        </header>
+
+        <!-- Aura (featured) -->
+        <article class="feature reveal" aria-labelledby="aura-title">
+          <div class="feature__media">
+            <video class="feature__video" controls playsinline preload="none"
+                   poster="assets/work/aura/aura-promo-poster.jpg" width="1280" height="720"
+                   aria-label="فيديو ترويجي لأورا، 43 ثانية">
+              <source src="assets/work/aura/aura-promo-preview.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="feature__body">
+            <div class="feature__head">
+              <img class="feature__logo" src="assets/logos/aura.png" alt="شعار أورا Aura" width="64" height="64" loading="lazy">
+              <div>
+                <h3 id="aura-title">أورا <span class="en" lang="en" dir="ltr">Aura</span></h3>
+              </div>
+            </div>
+            <p>مقاطع تسويقية لمتجر تطبيقات بلس بصوتنا وسكربتاتنا وتنفيذنا: ريأكشنات وغيرها، بالإضافة إلى تصاميم.</p>
+            <ul class="tags"><li>مقاطع تسويقية</li><li>تصاميم</li><li>سكربت وصوت</li></ul>
+            <p class="feature__caption">فيديو ترويجي لأورا (43 ثانية)</p>
+            <a class="btn btn--ghost" href="https://www.tiktok.com/@aura_store_vip/video/7636112960393448725" target="_blank" rel="noopener">
+              <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-tiktok"/></svg>
+              شوف التصميم على تيك توك
+              <span class="sr-only">(يفتح في نافذة جديدة)</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- POWR -->
+        <article class="powr reveal" aria-labelledby="powr-title">
+          <div class="powr__head">
+            <span class="powr__logo"><img src="assets/logos/powr.png" alt="شعار باور POWR" width="695" height="204" loading="lazy"></span>
+            <div>
+              <h3 id="powr-title">باور <span class="en" lang="en" dir="ltr">POWR</span></h3>
+              <p>شورتات فيديو ومونتاج لليوتيوب شورتس وغيرها.</p>
+            </div>
+          </div>
+          <!-- Each card opens its YouTube Short (matched by the video titles). Thumbnails are the
+               screenshots cropped to the frame (*-crop.png).
+               TODO: fifth short of the POWR package, no data yet. -->
+          <ul class="shorts">
+            <li><a href="https://www.youtube.com/shorts/UhL3uCMWQfk" target="_blank" rel="noopener"><figure><span class="shorts__thumb"><img src="assets/work/powr/01-sumo-strength-test-299M-crop.png" alt="لقطة شورت: اختبار قوة السومو" width="201" height="305" loading="lazy"><svg class="shorts__play" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><figcaption>اختبار قوة السومو</figcaption></figure></a></li>
+            <li><a href="https://www.youtube.com/shorts/uMae8OaYTTk" target="_blank" rel="noopener"><figure><span class="shorts__thumb"><img src="assets/work/powr/02-sumo-tournament-vs-abu-rabiaa-47M-crop.png" alt="لقطة شورت: بطولة السومو" width="205" height="305" loading="lazy"><svg class="shorts__play" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><figcaption>بطولة السومو</figcaption></figure></a></li>
+            <li><a href="https://www.youtube.com/shorts/BM9bgwX_6g4" target="_blank" rel="noopener"><figure><span class="shorts__thumb"><img src="assets/work/powr/04-colored-smoke-vs-youtube-plaques-41M-crop.png" alt="لقطة شورت: الدخان الملون ضد دروع اليوتيوب" width="201" height="305" loading="lazy"><svg class="shorts__play" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><figcaption>الدخان الملون ضد دروع اليوتيوب</figcaption></figure></a></li>
+            <li><a href="https://www.youtube.com/shorts/o7PL4-35_4Q" target="_blank" rel="noopener"><figure><span class="shorts__thumb"><img src="assets/work/powr/03-abu-rabiaa-vs-sumo-wrestling-6.1M-crop.png" alt="لقطة شورت: مطارحة السومو" width="207" height="305" loading="lazy"><svg class="shorts__play" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><figcaption>مطارحة السومو</figcaption></figure></a></li>
+          </ul>
+        </article>
+
+        <!-- Burghi: one of the clips delivered. TODO: the source is 4K (~34 MB); swap in a 1080p export
+             when one is available (preload="none" keeps it off the initial page weight meanwhile). -->
+        <article class="feature feature--flip reveal" aria-labelledby="burghi-title">
+          <div class="feature__media">
+            <video class="feature__video" controls playsinline preload="none"
+                   poster="assets/work/burghi/burghi-promo-poster.jpg" width="1280" height="720"
+                   aria-label="مقطع تسويقي لمنصة برغي للوحات، 38 ثانية">
+              <source src="assets/work/burghi/burghi-promo.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="feature__body">
+            <div class="feature__head">
+              <span class="feature__tile"><img src="assets/logos/burghi.png" alt="شعار منصة برغي للوحات" width="256" height="152" loading="lazy"></span>
+              <div>
+                <h3 id="burghi-title">منصة برغي <span class="en" lang="en" dir="ltr">Burghi</span></h3>
+              </div>
+            </div>
+            <p>تصميم مميز بستايل <bdi lang="en">SaaS</bdi>: مزيج بين الريأكشن والاحتراف. وهذا واحد من المقاطع اللي سوّيناها لهم.</p>
+            <ul class="tags"><li>تصميم مميز</li><li>ستايل <bdi lang="en">SaaS</bdi></li><li>ريأكشن × احتراف</li></ul>
+            <p class="feature__dare">نتحدى أي ذكاء اصطناعي يسوي ربع شغلنا. الشغلة صعبة فعلًا، وما هو أي أحد يتقنها.
+              <strong>عطِ الخبز خبّازه.</strong></p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4b. REACTIONS: three phones, the middle one plays (muted, looping); arrows / swipe / tap a side
+         phone to bring it forward. Clips have no sound on the site by design. -->
+    <section class="section reactions" id="reactions" aria-labelledby="reactions-title">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <span class="mark" aria-hidden="true"></span>
+          <h2 id="reactions-title">نحط لك ريأكشن يجذب عميلك</h2>
+          <p>لأننا فاهمين وش جو عميلك: عرفنا وش يشدّه، جبناه، وحطيناه بمقطعك.</p>
+        </header>
+
+        <div class="phones reveal" data-active="0">
+          <ul class="phones__track">
+            <li class="phone" data-i="0">
+              <div class="phone__screen">
+                <img class="phone__bg" src="assets/work/reactions/reaction-1.jpg" alt="" loading="lazy" width="360" height="640">
+                <video class="phone__video" muted loop playsinline preload="none" poster="assets/work/reactions/reaction-1.jpg" width="720" height="1280" aria-label="ريأكشن ١ بدون صوت" src="assets/work/reactions/reaction-1.mp4"></video>
+              </div>
+            </li>
+            <li class="phone" data-i="1">
+              <div class="phone__screen">
+                <img class="phone__bg" src="assets/work/reactions/reaction-2.jpg" alt="" loading="lazy" width="360" height="521">
+                <video class="phone__video" muted loop playsinline preload="none" poster="assets/work/reactions/reaction-2.jpg" width="576" height="834" aria-label="ريأكشن ٢ بدون صوت" src="assets/work/reactions/reaction-2.mp4"></video>
+              </div>
+            </li>
+            <li class="phone" data-i="2">
+              <div class="phone__screen">
+                <img class="phone__bg" src="assets/work/reactions/reaction-3.jpg" alt="" loading="lazy" width="360" height="208">
+                <video class="phone__video phone__video--wide" muted loop playsinline preload="none" poster="assets/work/reactions/reaction-3.jpg" width="936" height="540" aria-label="ريأكشن ٣ بدون صوت" src="assets/work/reactions/reaction-3.mp4"></video>
+              </div>
+            </li>
+          </ul>
+          <div class="phones__nav">
+            <button class="phones__btn" type="button" data-step="-1" aria-label="الريأكشن السابق"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+            <div class="phones__dots" role="tablist" aria-label="اختر الريأكشن">
+              <button type="button" role="tab" aria-label="ريأكشن ١" aria-selected="true"></button>
+              <button type="button" role="tab" aria-label="ريأكشن ٢" aria-selected="false"></button>
+              <button type="button" role="tab" aria-label="ريأكشن ٣" aria-selected="false"></button>
+            </div>
+            <button class="phones__btn" type="button" data-step="1" aria-label="الريأكشن التالي"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+            <button class="phones__toggle" type="button" aria-pressed="false" aria-label="إيقاف الفيديو مؤقتًا"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pz" d="M8 5h3v14H8zM13 5h3v14h-3z"/><path class="pl" d="M8 5v14l11-7z"/></svg></button>
+          </div>
+          <p class="phones__note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16 9l5 6M21 9l-5 6"/></svg> المقاطع بدون صوت هنا، تبي تسمعها؟ نرسلها لك واتساب.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CLIENTS -->
+    <section class="section" id="clients" aria-labelledby="clients-title">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <span class="mark" aria-hidden="true"></span>
+          <h2 id="clients-title">أعمالنا مع العملاء</h2>
+          <p>مقاطع تسويقية وتصاميم وإدارة حسابات، مبنية على فهم خوارزميات المنصات.</p>
+        </header>
+        <p class="pill reveal"><strong>ملايين الطلبات</strong><span>ناس طلبوا من خلال تصاميمنا ومقاطعنا، مو بس شافوها</span></p>
+
+        <!-- Clients without work samples yet (no gallery): Crunch Plus, Pix Store, Muscle House, Peaks, Minbar Alhilal -->
+        <ul class="clients">
+          <li class="client reveal"><span class="tile tile--cover"><img src="assets/logos/aura.png" alt="شعار أورا" loading="lazy" width="600" height="600"></span><div><h3>أورا</h3><p class="en" lang="en">Aura</p><p>مقاطع تسويقية لتطبيقات بلس: سكربت وصوت وتنفيذ (ريأكشنات وغيرها)، وتصاميم.</p></div></li>
+          <li class="client reveal"><span class="tile"><img src="assets/logos/powr.png" alt="شعار باور" loading="lazy" width="695" height="204"></span><div><h3>باور</h3><p class="en" lang="en">POWR</p><p>شورتات فيديو ومونتاج لليوتيوب شورتس وغيرها.</p></div></li>
+          <li class="client reveal"><span class="tile"><img src="assets/logos/crunch-plus.png" alt="شعار كرانش بلس" loading="lazy" width="878" height="591"></span><div><h3>كرانش بلس</h3><p class="en" lang="en">Crunch Plus</p><p>مقاطع تسويقية وباقات مقاطع لمتجر تطبيقات بلس، بسكربت وصوت وتنفيذ كامل.</p></div></li>
+          <li class="client reveal"><span class="tile"><img src="assets/logos/pix-store.png" alt="شعار بيكس ستور" loading="lazy" width="373" height="461"></span><div><h3>بيكس ستور</h3><p class="en" lang="en">Pix Store</p><p>تصاميم ومقاطع تسويقية لمتجر تطبيقات بلس: سكربت وصوت وتنفيذ.</p></div></li>
+          <li class="client reveal"><span class="tile tile--dark"><img src="assets/logos/muscle-house.png" alt="شعار بيت العضل" loading="lazy" width="418" height="320"></span><div><h3>بيت العضل</h3><p class="en" lang="en">Muscle House</p><p>إدارة حساب كاملة، وحملات تسويقية قبل افتتاح الفرع وغيرها.</p></div></li>
+          <li class="client reveal"><span class="tile"><img src="assets/logos/burghi.png" alt="شعار منصة برغي للوحات" loading="lazy" width="256" height="152"></span><div><h3>منصة برغي للوحات</h3><p class="en" lang="en">Burghi Platform</p><p>مقاطع تسويقية جديدة ومنفردة بجودة عالية.</p></div></li>
+          <li class="client reveal"><span class="tile"><img src="assets/logos/peaks.png" alt="شعار بيكس Peaks" loading="lazy" width="328" height="282"></span><div><h3>بيكس</h3><p class="en" lang="en">Peaks</p><p>مقاطع مونتاج للكلان.</p></div></li>
+          <li class="client reveal"><span class="tile"><img src="assets/logos/minbar-alhilal.png" alt="شعار منبر الهلال" loading="lazy" width="480" height="717"></span><div><h3>منبر الهلال</h3><p class="en" lang="en">Minbar Alhilal</p><p>تصاميم قصيرة لتيك توك.</p></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 6. WHY US (includes the algorithms point; no separate algorithms section) -->
+    <section class="section section--alt" id="why" aria-labelledby="why-title">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <span class="mark" aria-hidden="true"></span>
+          <h2 id="why-title">ليش تشتغل معنا؟</h2>
+          <p>بدون كلام كبير: كيف نشتغل، وليش شغلنا ما يشبه غيره.</p>
+        </header>
+
+        <ol class="why">
+          <li class="why__item reveal">
+            <span class="why__no" lang="en">1</span>
+            <h3>السكربت نكتبه لك من الصفر</h3>
+            <p>ما عندنا قالب جاهز. نفهم منتجك وجمهورك ونكتب سكربت يشبه علامتك: بداية تشد من أول ثواني، وسط ما يخلي المشاهد يمل، ونهاية تحركه.</p>
+          </li>
+          <li class="why__item reveal">
+            <span class="why__no" lang="en">2</span>
+            <h3>نفهمك قبل ما نبدأ</h3>
+            <p>نسألك وش تبي وش يعجبك وش لا. أفكارك تدخل بالشغل ونقترح عليك أفكار جديدة.</p>
+          </li>
+          <li class="why__item reveal">
+            <span class="why__no" lang="en">3</span>
+            <h3>تسلّم اللي تبيه</h3>
+            <p>نراجع معك قبل التسليم ونعدّل لين يطلع الشغل مثل ما تتخيله، ونقول رأينا بصراحة.</p>
+          </li>
+          <li class="why__item reveal">
+            <span class="why__no" lang="en">4</span>
+            <h3>شغل يدوي 100%</h3>
+            <p>التحريك والمونتاج على <span lang="en" dir="ltr">After Effects</span> و<span lang="en" dir="ltr">DaVinci Resolve</span> وبرامج <span lang="en" dir="ltr">Adobe</span> وغيرها بإيدينا. الفكرة والسكربت والمونتاج من فريقنا، مو من ضغطة زر.</p>
+          </li>
+          <li class="why__item why__item--wide reveal">
+            <span class="why__no" lang="en">5</span>
+            <h3>وش الفرق بيننا وبين غيرنا؟</h3>
+            <p>في زمن الـ <span lang="en">AI</span> صار كثير يطلّع سكربت وفيديو بنفس القالب، وكلها تشبه بعض.</p>
+            <div class="vs">
+              <div class="vs__ours"><h4>شغلنا</h4><p>سكربت خاص، تنفيذ يدوي، أسلوب يميّزك.</p></div>
+              <div class="vs__theirs"><h4>الشغل المكرر</h4><p>قالب جاهز، سكربت عام، نفس الأسلوب لكل العملاء.</p></div>
+            </div>
+          </li>
+          <li class="why__item why__item--wide reveal">
+            <span class="why__no" lang="en">6</span>
+            <h3>نفهم المنصات والخوارزميات</h3>
+            <p>كل منصة لها منطقها: تيك توك ويوتيوب شورتس وريلز يكافئون أول ثواني المقطع، ونسبة المشاهدة للنهاية، وإعادة المشاهدة. نبني كل مقطع على هذا من مرحلة السكربت: هوك قوي، إيقاع مونتاج ما يترك فرصة للملل، ونهاية تخلي المشاهد يعيد.</p>
+          </li>
+        </ol>
+
+        <div class="why__stat reveal">
+          <p class="why__stat-num">مشاهدات تجيب طلبات</p>
+          <p>ما نلاحق الأرقام وبس: ملايين الطلبات جت من خلال تصاميمنا ومقاطعنا<br>ونقدّم لك شي مميز، مو مكرر</p>
+        </div>
+        <p class="why__share reveal"><a href="assets/clients/why-us.png" target="_blank" rel="noopener">حمّل صورة «ليش تشتغل معنا» وشاركها</a></p>
+      </div>
+    </section>
+
+    <!-- 7. CONTACT -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <div class="contact__card reveal">
+          <h2 id="contact-title">جاهز نشتغل على فكرتك؟</h2>
+          <p>أرسل لنا فكرتك أو البريف حقك، ونرد عليك بأفكار وخطة. التواصل عن طريق الواتساب أسرع.</p>
+          <div class="contact__actions">
+            <a class="btn btn--coral btn--xl js-wa" href="https://wa.me/966538605892?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D9%8A%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%D9%83%D9%85" target="_blank" rel="noopener">
+              <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-wa"/></svg>
+              واتساب <span dir="ltr">0538605892</span>
+            </a>
+            <a class="btn btn--navy btn--lg" href="mailto:z8rt.edit@gmail.com">
+              <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-mail"/></svg>
+              <span dir="ltr">z8rt.edit@gmail.com</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sign-off marquee: big outlined words drifting across, two identical copies for a seamless loop -->
+    <div class="outro" role="img" aria-label="زقرت، شباب سعودي يفهمك، حايفينه حوف">
+      <div class="outro__track" aria-hidden="true">
+        <div class="outro__set"><span class="outro__word outro__word--fill">زقرت</span><img class="outro__emoji" src="assets/brand/emoji/cool.png" alt="" width="192" height="192"><span class="outro__word">شباب سعودي يفهمك</span><img class="outro__emoji" src="assets/brand/emoji/wave.png" alt="" width="192" height="189"><span class="outro__word">حايفينه حوف</span><img class="outro__emoji" src="assets/brand/emoji/cool.png" alt="" width="192" height="192"><img class="outro__emoji" src="assets/brand/emoji/cool.png" alt="" width="192" height="192"></div>
+        <div class="outro__set"><span class="outro__word outro__word--fill">زقرت</span><img class="outro__emoji" src="assets/brand/emoji/cool.png" alt="" width="192" height="192"><span class="outro__word">شباب سعودي يفهمك</span><img class="outro__emoji" src="assets/brand/emoji/wave.png" alt="" width="192" height="189"><span class="outro__word">حايفينه حوف</span><img class="outro__emoji" src="assets/brand/emoji/cool.png" alt="" width="192" height="192"><img class="outro__emoji" src="assets/brand/emoji/cool.png" alt="" width="192" height="192"></div>
+      </div>
+    </div>
+
+    <!-- Last question: a lever. Throw it right (yes) to get the contact buttons, left (later) for a
+         friendly "take your time". Native radios underneath, so it works with keyboard and screen readers. -->
+    <section class="lever-q" aria-labelledby="lever-title" data-state="">
+      <div class="wrap">
+        <p class="lever-q__kicker">سؤال أخير</p>
+        <h2 id="lever-title" class="lever-q__title">ودّك تصير زقرتي وتكلّم زقرت؟</h2>
+        <fieldset class="lever">
+          <legend class="sr-only">ودّك تكلّم زقرت؟</legend>
+          <label class="lever__opt lever__opt--yes">
+            <input class="sr-only" type="radio" name="lever" value="yes">
+            <span>أفا عليك، ما عاش من يسحب عليكم</span>
+          </label>
+          <button class="lever__switch" type="button" tabindex="-1" aria-hidden="true">
+            <span class="lever__stick"><span class="lever__knob"></span></span>
+            <span class="lever__base"><span class="lever__slot"></span></span>
+          </button>
+          <label class="lever__opt lever__opt--no">
+            <input class="sr-only" type="radio" name="lever" value="no">
+            <span>الصدق، باخذ لفة وأجيكم</span>
+          </label>
+        </fieldset>
+        <div class="lever-q__result" aria-live="polite">
+          <div class="lever-q__answer" data-for="yes" hidden>
+            <p>يا هلا والله! ارسل لنا وش في بالك ونبدأ.</p>
+            <div class="lever-q__actions">
+              <a class="btn btn--coral btn--xl js-wa" href="https://wa.me/966538605892?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D9%8A%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%D9%83%D9%85" target="_blank" rel="noopener">
+                <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-wa"/></svg>
+                واتساب <span dir="ltr">0538605892</span>
+              </a>
+              <a class="btn btn--navy btn--lg" href="mailto:z8rt.edit@gmail.com">
+                <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-mail"/></svg>
+                <span dir="ltr">z8rt.edit@gmail.com</span>
+              </a>
+            </div>
+          </div>
+          <div class="lever-q__answer" data-for="no" hidden>
+            <p>على راحتك، خذ لفّتك. الموقع هنا ونستناك <img class="lever-q__emoji" src="assets/brand/emoji/wave.png" alt="" width="192" height="189"></p>
+            <div class="lever-q__actions"><a class="btn btn--ghost js-to-top" href="#top">رجّعني للبداية</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. FOOTER -->
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <div class="footer__brand">
+        <img src="assets/brand/z8rt-logo-transparent.png" alt="" width="64" height="62" loading="lazy">
+        <div>
+          <p class="footer__name">زقرت <span lang="en" dir="ltr">Z8RT</span></p>
+          <p class="footer__tag">فريق تسويق إبداعي</p>
+        </div>
+      </div>
+      <p class="footer__stat"><strong>شباب سعودي يفهمك</strong></p>
+      <p class="footer__contact">
+        <a href="https://wa.me/966538605892" target="_blank" rel="noopener">واتساب <span dir="ltr">0538605892</span></a>
+        <a href="mailto:z8rt.edit@gmail.com" dir="ltr">z8rt.edit@gmail.com</a>
+      </p>
+      <p class="footer__copy">© <span class="js-year">2026</span> زقرت <span lang="en" dir="ltr">Z8RT</span>. جميع الحقوق محفوظة.</p>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp (mobile) -->
+  <a class="fab js-wa" href="https://wa.me/966538605892?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D9%8A%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%D9%83%D9%85" target="_blank" rel="noopener" aria-label="تواصل معنا واتساب">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-wa"/></svg>
+  </a>
+
+  <!-- Icon sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.23 8.23 0 1 1 6.98 3.86Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.22-.16-.47-.28Z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></g></symbol>
+    <symbol id="i-tiktok" viewBox="0 0 24 24"><path fill="currentColor" d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 1 1-2.59-2.59c.27 0 .53.04.78.12V9.77a5.7 5.7 0 0 0-.78-.05A5.69 5.69 0 1 0 15.55 15.4V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3a4.3 4.3 0 0 1-3.25-1.48Z"/></symbol>
+    <symbol id="i-clap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8Z"/><path d="m4 11-.88-3.17a2 2 0 0 1 1.4-2.46l11.6-3.18a2 2 0 0 1 2.46 1.39L19.4 6.8Z"/><path d="m6.6 4.99 3.38 4.2M12.4 3.4l3.38 4.2"/></g></symbol>
+    <symbol id="i-cut" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/></g></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19 7-7 3 3-7 7-3-3z"/><path d="m18 13-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="m2 2 7.59 7.59"/><circle cx="11" cy="11" r="2"/></g></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/><path d="M15 8h5v5"/></g></symbol>
+    <symbol id="i-stack" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 10 5-10 5L2 7l10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></g></symbol>
+  </svg>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>

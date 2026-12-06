@@ -1,0 +1,232 @@
+{
+  "brand": {
+    "name_en": "Z8RT",
+    "name_ar": "زقرت",
+    "tagline_en": "Creative Marketing Team",
+    "tagline_ar": "فريق تسويق إبداعي",
+    "logo": "assets/brand/z8rt-logo-transparent.png",
+    "intro_video": "assets/brand/z8rt-logo-intro.mp4"
+  },
+  "contact": {
+    "email": "z8rt.edit@gmail.com",
+    "whatsapp_number_local": "0538605892",
+    "whatsapp_link": "https://wa.me/966538605892",
+    "primary_cta": "whatsapp",
+    "cta_text_ar": "تواصل معنا واتساب",
+    "note": "Clients should contact via WhatsApp. Number is Saudi (+966) assumed from the local 05 format; confirm."
+  },
+  "headline_stat": {
+    "value": "1B+",
+    "label_ar": "مشاهدة تراكمية من حملاتنا على تيك توك وغيرها",
+    "label_en": "cumulative views across our TikTok and other campaigns",
+    "special_line_ar": "ونقدّم لك شي مميز، مو مكرر",
+    "usage": "Repeat this stat in hero, a dedicated stat section, why-us and footer."
+  },
+  "services": [
+    {
+      "id": "marketing-clips",
+      "ar": "مقاطع تسويقية",
+      "desc_ar": "سكربت، صوت، وتنفيذ كامل من الفكرة إلى المقطع النهائي، بما فيه الريأكشنات وأساليب الإقناع."
+    },
+    {
+      "id": "montage-shorts",
+      "ar": "مونتاج وشورتات",
+      "desc_ar": "شورتات مونتاج تشد المشاهد من أول ثواني: يوتيوب شورتس، تيك توك، وغيرها."
+    },
+    {
+      "id": "designs",
+      "ar": "تصاميم",
+      "desc_ar": "تصاميم قصيرة وثابتة للسوشال ميديا وتيك توك."
+    },
+    {
+      "id": "account-management",
+      "ar": "إدارة حسابات",
+      "desc_ar": "إدارة كاملة للحساب وحملات قبل الافتتاحات والإطلاقات."
+    },
+    {
+      "id": "packages",
+      "ar": "باقات مقاطع",
+      "desc_ar": "باقات جاهزة بعدد محدد من المقاطع حسب حاجة العميل."
+    }
+  ],
+  "clients": [
+    {
+      "id": "powr",
+      "name_ar": "باور",
+      "name_en": "POWR",
+      "type": "team / content creators",
+      "logo": "assets/logos/powr.png",
+      "featured": false,
+      "delivered_ar": "شورتات فيديو ومونتاج لليوتيوب شورتس وغيرها.",
+      "services": [
+        "montage-shorts",
+        "packages"
+      ],
+      "work": [
+        {
+          "title_ar": "اختبار قوة السومو",
+          "image": "assets/work/powr/01-sumo-strength-test-299M.png",
+          "url": "https://www.youtube.com/shorts/UhL3uCMWQfk"
+        },
+        {
+          "title_ar": "بطولة السومو ضد أبو ربيعة",
+          "image": "assets/work/powr/02-sumo-tournament-vs-abu-rabiaa-47M.png",
+          "url": "https://www.youtube.com/shorts/uMae8OaYTTk"
+        },
+        {
+          "title_ar": "الدخان الملون ضد دروع اليوتيوب",
+          "image": "assets/work/powr/04-colored-smoke-vs-youtube-plaques-41M.png",
+          "url": "https://www.youtube.com/shorts/BM9bgwX_6g4"
+        },
+        {
+          "title_ar": "مطارحة أبو ربيعة ضد السومو",
+          "image": "assets/work/powr/03-abu-rabiaa-vs-sumo-wrestling-6.1M.png",
+          "url": "https://www.youtube.com/shorts/o7PL4-35_4Q"
+        }
+      ],
+      "known_youtube_shorts_urls_unmatched": [
+        "https://www.youtube.com/shorts/BM9bgwX_6g4",
+        "https://www.youtube.com/shorts/uMae8OaYTTk",
+        "https://www.youtube.com/shorts/UhL3uCMWQfk",
+        "https://www.youtube.com/shorts/o7PL4-35_4Q"
+      ],
+      "name_note": "Do not mention any individual creator name or the 393M figure anywhere on the site."
+    },
+    {
+      "id": "aura",
+      "name_ar": "أورا",
+      "name_en": "Aura",
+      "type": "store (Plus apps)",
+      "logo": "assets/logos/aura.png",
+      "featured": true,
+      "delivered_ar": "مقاطع تسويقية لمتجر تطبيقات بلس بصوتي وسكربتاتي وتنفيذي: ريأكشنات وغيرها، بالإضافة إلى تصاميم.",
+      "services": [
+        "marketing-clips",
+        "designs"
+      ],
+      "work": [
+        {
+          "title_ar": "فيديو ترويجي لأورا (43 ثانية)",
+          "video": "assets/work/aura/aura-promo-preview.mp4",
+          "poster": "assets/work/aura/aura-promo-poster.jpg"
+        },
+        {
+          "title_ar": "تصميم على تيك توك",
+          "url": "https://www.tiktok.com/@aura_store_vip/video/7636112960393448725"
+        }
+      ]
+    },
+    {
+      "id": "crunch-plus",
+      "name_ar": "كرانش بلس",
+      "name_en": "Crunch Plus",
+      "type": "store (Plus apps)",
+      "logo": "assets/logos/crunch-plus.png",
+      "delivered_ar": "مقاطع تسويقية وباقات مقاطع لمتجر تطبيقات بلس، بسكربت وصوت وتنفيذ كامل بنفس أسلوب أورا.",
+      "services": [
+        "marketing-clips",
+        "packages"
+      ],
+      "work": []
+    },
+    {
+      "id": "pix-store",
+      "name_ar": "بيكس ستور",
+      "name_en": "Pix Store",
+      "type": "store (Plus apps)",
+      "logo": "assets/logos/pix-store.png",
+      "delivered_ar": "تصاميم ومقاطع تسويقية لمتجر تطبيقات بلس بنفس أسلوب أورا: سكربت وصوت وتنفيذ.",
+      "services": [
+        "marketing-clips",
+        "designs"
+      ],
+      "work": []
+    },
+    {
+      "id": "muscle-house",
+      "name_ar": "بيت العضل",
+      "name_en": "Muscle House",
+      "type": "gym",
+      "logo": "assets/logos/muscle-house.png",
+      "logo_needs_dark_bg": true,
+      "delivered_ar": "إدارة حساب كاملة، وحملات تسويقية قبل افتتاح الفرع وغيرها.",
+      "services": [
+        "account-management"
+      ],
+      "work": []
+    },
+    {
+      "id": "burghi",
+      "name_ar": "منصة برغي للوحات",
+      "name_en": "Burghi Platform",
+      "type": "platform",
+      "logo": "assets/logos/burghi.png",
+      "delivered_ar": "مقاطع تسويقية جديدة ومنفردة بجودة عالية.",
+      "services": [
+        "marketing-clips"
+      ],
+      "work": []
+    },
+    {
+      "id": "peaks",
+      "name_ar": "بيكس",
+      "name_en": "Peaks",
+      "type": "clan",
+      "logo": "assets/logos/peaks.png",
+      "delivered_ar": "مقاطع مونتاج للكلان.",
+      "services": [
+        "montage-shorts"
+      ],
+      "work": []
+    },
+    {
+      "id": "minbar-alhilal",
+      "name_ar": "منبر الهلال",
+      "name_en": "Minbar Alhilal (MNBRALHILAL)",
+      "type": "sports media",
+      "logo": "assets/logos/minbar-alhilal.png",
+      "delivered_ar": "تصاميم قصيرة لتيك توك.",
+      "services": [
+        "designs"
+      ],
+      "work": []
+    }
+  ],
+  "algorithms_section_draft_ar": {
+    "title": "نفهم المنصات قبل ما نصور",
+    "body": "كل منصة لها منطقها: تيك توك ويوتيوب شورتس وريلز يكافئون أول ثواني المقطع، ونسبة المشاهدة للنهاية، وإعادة المشاهدة. نبني كل مقطع على هذا الأساس: هوك قوي، إيقاع مونتاج ما يترك فرصة للملل، ونهاية تخلي المشاهد يعيد. الأرقام مثل 299 مليون مشاهدة جاية من هذا الفهم.",
+    "status": "DRAFT copy written by the assistant. The owner has not supplied specifics; do not add numeric platform claims.",
+    "note": "Merged with why_us point 6; show once, not twice."
+  },
+  "why_us": {
+    "title_ar": "ليش تشتغل معنا؟",
+    "image": "assets/clients/why-us.png",
+    "tone": "Colloquial Gulf Arabic, direct, confident. Use this voice for all site copy.",
+    "points": [
+      {
+        "title_ar": "السكربت نكتبه لك من الصفر",
+        "body_ar": "ما عندنا قالب جاهز. نفهم منتجك وجمهورك ونكتب سكربت يشبه علامتك: بداية تشد من أول ثواني، وسط ما يخلي المشاهد يمل، ونهاية تحركه."
+      },
+      {
+        "title_ar": "نفهمك قبل ما نبدأ",
+        "body_ar": "نسألك وش تبي وش يعجبك وش لا. أفكارك تدخل بالشغل ونقترح عليك أفكار جديدة."
+      },
+      {
+        "title_ar": "تسلّم اللي تبيه",
+        "body_ar": "نراجع معك قبل التسليم ونعدّل لين يطلع الشغل مثل ما تتخيله، ونقول رأينا بصراحة."
+      },
+      {
+        "title_ar": "شغل يدوي 100%",
+        "body_ar": "التحريك والمونتاج على After Effects وDaVinci Resolve وبرامج Adobe وغيرها بإيدينا. الفكرة والسكربت والمونتاج من فريقنا مو من ضغطة زر."
+      },
+      {
+        "title_ar": "وش الفرق بيننا وبين غيرنا؟",
+        "body_ar": "في زمن الـ AI كثير شركات تطلّع سكربت وفيديو بنفس القالب وكلها تشبه بعض. شغلنا: سكربت خاص، تنفيذ يدوي، أسلوب يميّزك. Do NOT name or attack specific companies; keep it generic."
+      },
+      {
+        "title_ar": "نفهم المنصات والخوارزميات",
+        "body_ar": "تيك توك ويوتيوب شورتس وريلز تكافئ المقطع اللي يمسك المشاهد من أول ثواني ويخليه يكمل ويعيد. نبني كل مقطع على هذا من مرحلة السكربت."
+      }
+    ]
+  }
+}
