@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 
 # TODO: replace with the real domain after deploy
-Sitemap: https://z8rt.example/sitemap.xml
+Sitemap: https://www.z8rtt.com/sitemap.xml

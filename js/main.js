@@ -30,12 +30,21 @@
     function seed(p) { if (!bg[p] && white(p)) { bg[p] = 1; stack[sp++] = p; } }
     for (var x = 0; x < w; x++) { seed(x); seed((h - 1) * w + x); }
     for (var y = 0; y < h; y++) { seed(y * w); seed(y * w + w - 1); }
-    while (sp) {
-      var p = stack[--sp], px = p % w;
-      if (px > 0) seed(p - 1);
-      if (px < w - 1) seed(p + 1);
-      if (p >= w) seed(p - w);
-      if (p < n - w) seed(p + w);
+    function flood() {
+      while (sp) {
+        var p = stack[--sp], px = p % w;
+        if (px > 0) seed(p - 1);
+        if (px < w - 1) seed(p + 1);
+        if (p >= w) seed(p - w);
+        if (p < n - w) seed(p + w);
+      }
+    }
+    flood();
+    // Background closed in by the raised arm never touches an edge: seed solid white patches too
+    function pure(p) { var k = p * 4; return Math.min(d[k], d[k + 1], d[k + 2]) > 246; }
+    for (var py = 4; py < h - 4; py += 2) for (var qx = 4; qx < w - 4; qx += 2) {
+      var c = py * w + qx;
+      if (!bg[c] && pure(c) && pure(c - 4) && pure(c + 4) && pure(c - 4 * w) && pure(c + 4 * w)) { seed(c); flood(); }
     }
     for (var i = 0; i < n; i++) {
       var k = i * 4;
@@ -177,23 +186,6 @@
     } else inView = true;
     document.addEventListener("visibilitychange", function () { if (document.hidden) vids.forEach(function (v) { v.pause(); }); else playFront(); });
     render();
-  }
-
-  // Last question: the radios drive the lever; tapping the lever itself throws it to the other side
-  // (from upright it goes to "yes").
-  var leverQ = document.querySelector(".lever-q");
-  if (leverQ) {
-    var radios = leverQ.querySelectorAll('input[name="lever"]');
-    var answers = leverQ.querySelectorAll(".lever-q__answer");
-    function setLever(val) {
-      leverQ.setAttribute("data-state", val);
-      radios.forEach(function (r) { r.checked = r.value === val; });
-      answers.forEach(function (a) { a.hidden = a.getAttribute("data-for") !== val; });
-    }
-    radios.forEach(function (r) { r.addEventListener("change", function () { if (r.checked) setLever(r.value); }); });
-    leverQ.querySelector(".lever__switch").addEventListener("click", function () {
-      setLever(leverQ.getAttribute("data-state") === "yes" ? "no" : "yes");
-    });
   }
 
   // "#top" points at the sticky top bar, which is always in view, so the browser never scrolls.
