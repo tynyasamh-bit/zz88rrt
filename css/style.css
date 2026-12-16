@@ -47,6 +47,8 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 img, video { max-width: 100%; display: block; }
+/* Clips always run left to right: in an RTL page some phone browsers flip the player and its timeline */
+video, .vid__frame, .phone { direction: ltr; }
 h1, h2, h3, h4, p { margin: 0; }
 ul, ol { margin: 0; padding: 0; list-style: none; }
 a { color: inherit; }
