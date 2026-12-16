@@ -188,6 +188,23 @@
     render();
   }
 
+  // Last question: the radios drive the lever; tapping the lever itself throws it to the other side
+  // (from upright it goes to "yes").
+  var leverQ = document.querySelector(".lever-q");
+  if (leverQ) {
+    var radios = leverQ.querySelectorAll('input[name="lever"]');
+    var answers = leverQ.querySelectorAll(".lever-q__answer");
+    function setLever(val) {
+      leverQ.setAttribute("data-state", val);
+      radios.forEach(function (r) { r.checked = r.value === val; });
+      answers.forEach(function (a) { a.hidden = a.getAttribute("data-for") !== val; });
+    }
+    radios.forEach(function (r) { r.addEventListener("change", function () { if (r.checked) setLever(r.value); }); });
+    leverQ.querySelector(".lever__switch").addEventListener("click", function () {
+      setLever(leverQ.getAttribute("data-state") === "yes" ? "no" : "yes");
+    });
+  }
+
   // "#top" points at the sticky top bar, which is always in view, so the browser never scrolls.
   // Scroll the page itself back to the very top instead.
   document.querySelectorAll('a[href="#top"]').forEach(function (a) {

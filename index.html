@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Lalezar&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=4">
+  <link rel="stylesheet" href="css/style.css?v=5">
 </head>
 <body>
   <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
@@ -38,8 +38,8 @@
       </a>
       <nav class="topbar__nav" aria-label="روابط الصفحة">
         <a href="#services">خدماتنا</a>
-        <a href="#work">سلفة خطّاف</a>
-        <a href="#clips">المقاطع</a>
+        <a href="#work">أعمالنا</a>
+        <a href="#clients">عملاؤنا</a>
         <a href="#plans">الباقات</a>
         <a href="#store">المتجر</a>
       </nav>
@@ -92,6 +92,16 @@
         </div>
       </div>
     </section>
+    <!-- Service ticker -->
+    <div class="ticker-wrap" aria-hidden="true">
+    <div class="ticker">
+      <div class="ticker__track">
+        <span>إدارة حسابات</span><i></i><span>تجديد هوية</span><i></i><span>مقاطع تسويقية</span><i></i><span>متاجر السلفة</span><i></i><span>باقات مقاطع</span><i></i><span>ملايين الطلبات من تصاميمنا</span><i></i>
+        <span>إدارة حسابات</span><i></i><span>تجديد هوية</span><i></i><span>مقاطع تسويقية</span><i></i><span>متاجر السلفة</span><i></i><span>باقات مقاطع</span><i></i><span>ملايين الطلبات من تصاميمنا</span><i></i>
+      </div>
+    </div>
+    </div>
+
 
     <!-- 3. SERVICES -->
     <section class="section" id="services" aria-labelledby="services-title">
@@ -121,14 +131,33 @@
       </div>
     </section>
 
-    <!-- 4. KHATTAF: one account built from zero, step by step, with the full identity PDF -->
+    <!-- 4. WORK: wide clips (Aura, Burghi), then the loan shops: Khattaf built from zero, then their clips -->
     <section class="section section--alt" id="work" aria-labelledby="work-title">
       <div class="wrap">
-        <article class="lead lead--case reveal">
+        <header class="sec-head reveal">
+          <span class="mark" aria-hidden="true"></span>
+          <h2 id="work-title">من شغلنا</h2>
+        </header>
+        <div class="vids vids--wide reveal">
+          <figure class="vid">
+            <div class="vid__frame"><video class="vid__video" controls playsinline preload="none" poster="assets/work/aura/aura-grand-poster.jpg" width="848" height="476" aria-label="إعلان أورا بستايل قراند" src="assets/work/aura/aura-grand.mp4"></video></div>
+            <figcaption><h3>أورا × قراند</h3><p>الستايل يتكلم عن نفسه</p></figcaption>
+          </figure>
+          <figure class="vid">
+            <div class="vid__frame"><video class="vid__video" controls playsinline preload="none" poster="assets/work/aura/aura-promo-poster.jpg" width="960" height="540" aria-label="فيديو ترويجي لأورا" src="assets/work/aura/aura-promo-preview.mp4"></video></div>
+            <figcaption><h3>أورا</h3><p><a href="https://www.tiktok.com/@aura_store_vip/video/7636112960393448725" target="_blank" rel="noopener">شوفه على تيك توك<span class="sr-only"> (يفتح في نافذة جديدة)</span></a></p></figcaption>
+          </figure>
+          <figure class="vid">
+            <div class="vid__frame"><video class="vid__video" controls playsinline preload="none" poster="assets/work/burghi/burghi-promo-poster.jpg" width="1280" height="720" aria-label="مقطع تسويقي لمنصة برغي" src="assets/work/burghi/burghi-promo.mp4"></video></div>
+            <figcaption><h3>منصة برغي</h3><p>عطِ الخبز خبّازه</p></figcaption>
+          </figure>
+        </div>
+
+        <article class="lead lead--case reveal" id="salfa" aria-labelledby="khattaf-title">
           <img src="assets/work/salfa/khattaf-cover.jpg" alt="شعار سلفة خطّاف" width="1400" height="788">
           <div class="lead__body">
             <p class="lead__tag">من الصفر، 180 درجة</p>
-            <h2 id="work-title">سلفة خطّاف</h2>
+            <h3 id="khattaf-title">سلفة خطّاف</h3>
             <p>مسكنا الحساب من الصفر. نفهمك أول، ونحلل كل شي: الفكرة، والألوان، ونبرة الكلام.</p>
             <p class="lead__punch">مو شغل <bdi lang="en">ChatGPT</bdi> وخرابيط.</p>
             <a class="btn btn--coral" href="assets/work/salfa/salfa-khattaf-identity.pdf" target="_blank" rel="noopener">شوف الهوية كاملة <span lang="en" dir="ltr">PDF</span><span class="sr-only"> (يفتح في نافذة جديدة)</span></a>
@@ -140,38 +169,120 @@
           <li><img src="assets/work/salfa/khattaf-profiles.jpg" alt="أربع صور بروفايل للحساب" width="1200" height="676" loading="lazy"><h3><span lang="en">3</span> صور البروفايل</h3></li>
           <li><img src="assets/work/salfa/khattaf-tiktok.jpg" alt="ثلاثة قوالب تيك توك" width="1200" height="676" loading="lazy"><h3><span lang="en">4</span> قوالب تيك توك</h3></li>
         </ol>
-      </div>
-    </section>
 
-    <!-- 5. SALFA CLIPS. H.264 only (HEVC does not start on many phones). -->
-    <section class="section" id="clips" aria-labelledby="clips-title">
-      <div class="wrap">
-        <header class="sec-head reveal">
-          <span class="mark" aria-hidden="true"></span>
-          <h2 id="clips-title">مقاطع متاجر السلفة</h2>
-        </header>
-        <div class="vids reveal">
-          <figure class="vid vid--tall">
-            <div class="vid__frame"><video class="vid__video" controls playsinline preload="none" poster="assets/work/salfa/alsanad-poster.jpg" width="720" height="1280" aria-label="إعلان سلفة السند" src="assets/work/salfa/alsanad.mp4"></video></div>
-            <figcaption><h3>سلفة السند</h3></figcaption>
-          </figure>
-          <figure class="vid vid--tall">
-            <div class="vid__frame"><video class="vid__video" controls playsinline preload="none" poster="assets/work/salfa/yusr-poster.jpg" width="720" height="1280" aria-label="إعلان سلفة يسر" src="assets/work/salfa/yusr.mp4"></video></div>
-            <figcaption><h3>سلفة يسر</h3></figcaption>
-          </figure>
-          <figure class="vid vid--tall">
-            <div class="vid__frame"><video class="vid__video" controls playsinline preload="none" poster="assets/work/tafra/tafra-collage-poster.jpg" width="720" height="1280" aria-label="إعلان حلول الطفرة" src="assets/work/tafra/tafra-collage.mp4"></video></div>
-            <figcaption><h3>حلول الطفرة</h3></figcaption>
-          </figure>
-          <figure class="vid vid--tall">
-            <div class="vid__frame"><video class="vid__video" controls playsinline preload="none" poster="assets/work/salfa/hattan-poster.jpg" width="720" height="1280" aria-label="إعلان سلفة هتان" src="assets/work/salfa/hattan.mp4"></video></div>
-            <figcaption><h3>سلفة هتان</h3></figcaption>
-          </figure>
+        <div class="group">
+          <header class="group__head reveal"><h3>مقاطع متاجر السلفة</h3></header>
+          <div class="vids vids--tall reveal">
+            <figure class="vid vid--tall">
+              <div class="vid__frame"><video class="vid__video" controls playsinline preload="none" poster="assets/work/salfa/alsanad-poster.jpg" width="720" height="1280" aria-label="إعلان سلفة السند" src="assets/work/salfa/alsanad.mp4"></video></div>
+              <figcaption><h3>سلفة السند</h3></figcaption>
+            </figure>
+            <figure class="vid vid--tall">
+              <div class="vid__frame"><video class="vid__video" controls playsinline preload="none" poster="assets/work/salfa/yusr-poster.jpg" width="720" height="1280" aria-label="إعلان سلفة يسر" src="assets/work/salfa/yusr.mp4"></video></div>
+              <figcaption><h3>سلفة يسر</h3></figcaption>
+            </figure>
+            <figure class="vid vid--tall">
+              <div class="vid__frame"><video class="vid__video" controls playsinline preload="none" poster="assets/work/tafra/tafra-collage-poster.jpg" width="720" height="1280" aria-label="إعلان حلول الطفرة" src="assets/work/tafra/tafra-collage.mp4"></video></div>
+              <figcaption><h3>حلول الطفرة</h3></figcaption>
+            </figure>
+            <figure class="vid vid--tall">
+              <div class="vid__frame"><video class="vid__video" controls playsinline preload="none" poster="assets/work/salfa/hattan-poster.jpg" width="720" height="1280" aria-label="إعلان سلفة هتان" src="assets/work/salfa/hattan.mp4"></video></div>
+              <figcaption><h3>سلفة هتان</h3></figcaption>
+            </figure>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 6. PACKAGES: each button opens WhatsApp with the chosen package already written -->
+    <!-- 4b. REACTIONS: three phones, the middle one plays (muted, looping); arrows / swipe / tap a side
+         phone to bring it forward. Clips have no sound on the site by design. -->
+    <section class="section reactions" id="reactions" aria-labelledby="reactions-title">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <span class="mark" aria-hidden="true"></span>
+          <h2 id="reactions-title">نحط لك ريأكشن يجذب عميلك</h2>
+          <p>عرفنا وش يشدّه، وحطيناه بمقطعك.</p>
+        </header>
+
+        <div class="phones reveal" data-active="0">
+          <ul class="phones__track">
+            <li class="phone" data-i="0">
+              <div class="phone__screen">
+                <img class="phone__bg" src="assets/work/reactions/reaction-1.jpg" alt="" loading="lazy" width="360" height="640">
+                <video class="phone__video" muted loop playsinline preload="none" poster="assets/work/reactions/reaction-1.jpg" width="720" height="1280" aria-label="ريأكشن ١ بدون صوت" src="assets/work/reactions/reaction-1.mp4"></video>
+              </div>
+            </li>
+            <li class="phone" data-i="1">
+              <div class="phone__screen">
+                <img class="phone__bg" src="assets/work/reactions/reaction-2.jpg" alt="" loading="lazy" width="360" height="521">
+                <video class="phone__video" muted loop playsinline preload="none" poster="assets/work/reactions/reaction-2.jpg" width="576" height="834" aria-label="ريأكشن ٢ بدون صوت" src="assets/work/reactions/reaction-2.mp4"></video>
+              </div>
+            </li>
+            <li class="phone" data-i="2">
+              <div class="phone__screen">
+                <img class="phone__bg" src="assets/work/reactions/reaction-3.jpg" alt="" loading="lazy" width="360" height="208">
+                <video class="phone__video phone__video--wide" muted loop playsinline preload="none" poster="assets/work/reactions/reaction-3.jpg" width="936" height="540" aria-label="ريأكشن ٣ بدون صوت" src="assets/work/reactions/reaction-3.mp4"></video>
+              </div>
+            </li>
+          </ul>
+          <div class="phones__nav">
+            <button class="phones__btn" type="button" data-step="-1" aria-label="الريأكشن السابق"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+            <div class="phones__dots" role="tablist" aria-label="اختر الريأكشن">
+              <button type="button" role="tab" aria-label="ريأكشن ١" aria-selected="true"></button>
+              <button type="button" role="tab" aria-label="ريأكشن ٢" aria-selected="false"></button>
+              <button type="button" role="tab" aria-label="ريأكشن ٣" aria-selected="false"></button>
+            </div>
+            <button class="phones__btn" type="button" data-step="1" aria-label="الريأكشن التالي"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+            <button class="phones__toggle" type="button" aria-pressed="false" aria-label="إيقاف الفيديو مؤقتًا"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pz" d="M8 5h3v14H8zM13 5h3v14h-3z"/><path class="pl" d="M8 5v14l11-7z"/></svg></button>
+          </div>
+          <p class="phones__note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16 9l5 6M21 9l-5 6"/></svg> بدون صوت هنا، نرسلها لك بالصوت واتساب.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CLIENTS -->
+    <section class="section section--alt" id="clients" aria-labelledby="clients-title">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <span class="mark" aria-hidden="true"></span>
+          <h2 id="clients-title">أعمالنا مع العملاء</h2>
+        </header>
+        <p class="pill reveal"><strong>ملايين الطلبات</strong><span>من خلال مقاطعنا وتصاميمنا</span></p>
+
+        <!-- One row: logo + name. What was delivered to each client is in content/site-content.json -->
+        <ul class="clients reveal">
+          <li class="client"><span class="tile tile--cover"><img src="assets/logos/aura.png" alt="" loading="lazy" width="600" height="600"></span><h3>أورا</h3></li>
+          <li class="client"><span class="tile"><img src="assets/logos/crunch-plus.png" alt="" loading="lazy" width="878" height="591"></span><h3>كرانش بلس</h3></li>
+          <li class="client"><span class="tile"><img src="assets/logos/pix-store.png" alt="" loading="lazy" width="373" height="461"></span><h3>بيكس ستور</h3></li>
+          <li class="client"><span class="tile tile--dark"><img src="assets/logos/muscle-house.png" alt="" loading="lazy" width="418" height="320"></span><h3>بيت العضل</h3></li>
+          <li class="client"><span class="tile"><img src="assets/logos/burghi.png" alt="" loading="lazy" width="256" height="152"></span><h3>منصة برغي</h3></li>
+          <li class="client"><span class="tile"><img src="assets/logos/peaks.png" alt="" loading="lazy" width="328" height="282"></span><h3>بيكس <bdi lang="en">Peaks</bdi></h3></li>
+          <li class="client"><span class="tile"><img src="assets/logos/minbar-alhilal.png" alt="" loading="lazy" width="480" height="717"></span><h3>منبر الهلال</h3></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 6. WHY US (includes the algorithms point; no separate algorithms section) -->
+    <section class="section" id="why" aria-labelledby="why-title">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <span class="mark" aria-hidden="true"></span>
+          <h2 id="why-title">ليش تشتغل معنا؟</h2>
+        </header>
+
+        <ol class="why reveal">
+          <li class="why__item"><span class="why__no" lang="en">1</span><div><h3>سكربت من الصفر</h3><p>يشبه علامتك، ويشد من أول ثواني.</p></div></li>
+          <li class="why__item"><span class="why__no" lang="en">2</span><div><h3>نفهمك قبل ما نبدأ</h3><p>أفكارك تدخل بالشغل، ونزيدك عليها.</p></div></li>
+          <li class="why__item"><span class="why__no" lang="en">3</span><div><h3>تسلّم اللي تبيه</h3><p>نعدّل لين يطلع مثل ما تتخيله.</p></div></li>
+          <li class="why__item"><span class="why__no" lang="en">4</span><div><h3>شغل يدوي 100%</h3><p>بإيدينا، مو من ضغطة زر.</p></div></li>
+          <li class="why__item"><span class="why__no" lang="en">5</span><div><h3>مو قالب مكرر</h3><p>أسلوب يميّزك عن غيرك.</p></div></li>
+          <li class="why__item"><span class="why__no" lang="en">6</span><div><h3>نفهم الخوارزميات</h3><p>هوك قوي، وإيقاع ما يمل، ونهاية تنعاد.</p></div></li>
+        </ol>
+
+      </div>
+    </section>
+
+    <!-- 7. PACKAGES: each button opens WhatsApp with the chosen package already written -->
     <section class="section section--alt" id="plans" aria-labelledby="plans-title">
       <div class="wrap">
         <header class="sec-head sec-head--big reveal">
@@ -218,7 +329,7 @@
       </div>
     </section>
 
-    <!-- 7. CONTACT -->
+    <!-- 8. CONTACT -->
     <section class="section contact" id="contact" aria-labelledby="contact-title">
       <div class="wrap">
         <div class="contact__card reveal">
@@ -238,7 +349,7 @@
       </div>
     </section>
 
-    <!-- 8. STORE: the team's separate Salla shop -->
+    <!-- 9. STORE: the team's separate Salla shop -->
     <section class="shop" id="store" aria-labelledby="store-title">
       <div class="wrap">
         <div class="shop__card reveal">
@@ -259,9 +370,51 @@
       </div>
     </div>
 
+    <!-- Last question: a lever. Throw it right (yes) to get the contact buttons, left (later) for a
+         friendly "take your time". Native radios underneath, so it works with keyboard and screen readers. -->
+    <section class="lever-q" aria-labelledby="lever-title" data-state="">
+      <div class="wrap">
+        <p class="lever-q__kicker">سؤال أخير</p>
+        <h2 id="lever-title" class="lever-q__title">ودّك تصير زقرتي وتكلّم زقرت؟</h2>
+        <fieldset class="lever">
+          <legend class="sr-only">ودّك تكلّم زقرت؟</legend>
+          <label class="lever__opt lever__opt--yes">
+            <input class="sr-only" type="radio" name="lever" value="yes">
+            <span>أفا عليك، ما عاش من يسحب عليكم</span>
+          </label>
+          <button class="lever__switch" type="button" tabindex="-1" aria-hidden="true">
+            <span class="lever__stick"><span class="lever__knob"></span></span>
+            <span class="lever__base"><span class="lever__slot"></span></span>
+          </button>
+          <label class="lever__opt lever__opt--no">
+            <input class="sr-only" type="radio" name="lever" value="no">
+            <span>الصدق، باخذ لفة وأجيكم</span>
+          </label>
+        </fieldset>
+        <div class="lever-q__result" aria-live="polite">
+          <div class="lever-q__answer" data-for="yes" hidden>
+            <p>يا هلا والله! ارسل لنا وش في بالك ونبدأ.</p>
+            <div class="lever-q__actions">
+              <a class="btn btn--coral btn--xl js-wa" href="https://wa.me/966538605892?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D9%8A%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%D9%83%D9%85" target="_blank" rel="noopener">
+                <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-wa"/></svg>
+                واتساب <span dir="ltr">0538605892</span>
+              </a>
+              <a class="btn btn--navy btn--lg" href="mailto:z8rt.edit@gmail.com">
+                <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-mail"/></svg>
+                <span dir="ltr">z8rt.edit@gmail.com</span>
+              </a>
+            </div>
+          </div>
+          <div class="lever-q__answer" data-for="no" hidden>
+            <p>على راحتك، خذ لفّتك. الموقع هنا ونستناك <img class="lever-q__emoji" src="assets/brand/emoji/wave.png" alt="" width="192" height="189"></p>
+            <div class="lever-q__actions"><a class="btn btn--ghost js-to-top" href="#top">رجّعني للبداية</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <!-- 8. FOOTER -->
+  <!-- 10. FOOTER -->
   <footer class="footer">
     <div class="wrap footer__inner">
       <div class="footer__brand">
@@ -297,6 +450,6 @@
     <symbol id="i-stack" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 10 5-10 5L2 7l10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></g></symbol>
   </svg>
 
-  <script src="js/main.js?v=4" defer></script>
+  <script src="js/main.js?v=5" defer></script>
 </body>
 </html>
